@@ -1,36 +1,58 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Idea Machine · YouTube titles, descriptions & hashtags</title>
   <meta name="description" content="Turn a song or short-film idea into YouTube titles, a description and hashtags in seconds.">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="light">
 
-  <!-- Apply the saved theme before the page paints (avoids a flash) -->
-  <script>
-    try {
-      var savedTheme = localStorage.getItem('im-theme');
-      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
-    } catch (e) {}
-  </script>
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314b8a6'/><path d='M10 22l6-12 6 12' stroke='%230b1214' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%238e2c43'/><path d='M10 22l6-12 6 12' stroke='%23fffaf3' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <!-- Where the browser finds three.js (used for the 3D sky and pigeons) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
-  <!-- Slowly moving background glow (decorative only) -->
-  <div class="bg-aurora" aria-hidden="true">
-    <span class="glow glow-1"></span>
-    <span class="glow glow-2"></span>
-    <span class="glow glow-3"></span>
+  <a class="skip-link" href="#app">Skip to the app</a>
+
+  <!-- The sky: a 3D scene (sky.js) drawn behind the whole page. Decorative only. -->
+  <div class="sky" aria-hidden="true">
+    <div class="sky-tint"></div>
+    <div class="sky-mist"></div>
   </div>
 
-  <a class="skip-link" href="#results">Skip to results</a>
+  <!-- 1. Opening: the sky -->
+  <section class="hero" id="top" aria-label="Introduction">
+    <div class="hero-inner">
+      <h1 class="hero-title">Idea Machine</h1>
+      <p class="hero-tagline">
+        <span>Where scattered thoughts become something real.</span>
+        <span>Turn a song or film idea into YouTube titles, a description and hashtags.</span>
+      </p>
+    </div>
+    <a class="hero-cue" href="#app">
+      <span>Scroll to enter</span>
+      <span class="hero-cue-line" aria-hidden="true"></span>
+    </a>
+  </section>
 
+  <!-- 2. The descent through the clouds (scroll space) -->
+  <div class="descent" aria-hidden="true"></div>
+
+  <!-- 3. The machine: the actual app -->
+  <div class="machine" id="app" tabindex="-1">
   <header class="topbar">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">
@@ -39,16 +61,12 @@
       <span class="brand-name">Idea Machine</span>
       <span class="badge" id="demo-badge" hidden title="No API key is set, so these are sample results">Demo mode</span>
     </div>
-    <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light theme">
-      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-    </button>
   </header>
 
   <main class="layout">
     <!-- LEFT: inputs -->
     <section class="panel input-panel" aria-labelledby="form-heading">
-      <h1 id="form-heading" class="headline">Turn an idea into a ready-to-post upload.</h1>
+      <h2 id="form-heading" class="headline">Turn an idea into a ready-to-post upload.</h2>
       <p class="lede">Describe your song or short film. Get 5 titles, a description and hashtags in seconds.</p>
 
       <form id="idea-form" novalidate>
@@ -210,7 +228,13 @@
   <footer class="footer">
     <p>Powered by Google Gemini · Always review AI-written text before you publish.</p>
   </footer>
+  </div><!-- /.machine -->
 
   <script src="script.js"></script>
+  <!-- Scroll animation (GSAP ScrollTrigger) and the 3D sky -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script defer src="scroll.js"></script>
+  <script type="module" src="sky.js"></script>
 </body>
 </html>

@@ -6,7 +6,6 @@
 
   const TITLE_LIMIT = 70;
   const HISTORY_KEY = 'im-history';
-  const THEME_KEY = 'im-theme';
   const HISTORY_MAX = 5;
   const REQUEST_TIMEOUT_MS = 45000;
 
@@ -43,7 +42,6 @@
   const demoBadge = $('demo-badge');
   const recentBox = $('recent');
   const recentList = $('recent-list');
-  const themeToggle = $('theme-toggle');
 
   const cards = {
     titles: $('card-titles'),
@@ -75,19 +73,6 @@
       /* storage full or blocked — the app still works without it */
     }
   }
-
-  // ---------- Theme ----------
-  function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    const next = theme === 'dark' ? 'light' : 'dark';
-    themeToggle.setAttribute('aria-label', `Switch to ${next} theme`);
-  }
-  themeToggle.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
-  });
-  applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
 
   // ---------- Inputs ----------
   function getInput() {

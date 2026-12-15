@@ -23,9 +23,17 @@ A studio that releases songs and films uploads often, and every upload needs a t
 > `![Idea Machine on desktop](docs/screenshot-desktop.png)`
 > `![Idea Machine on a phone](docs/screenshot-mobile.png)`
 
+## The experience: two worlds
+
+1. **The sky (opening).** A full-screen 3D sky with golden sunlight, layered cinematic clouds and flying pigeons. "IDEA MACHINE" sits in the centre. There are no menus or buttons, just a quiet invitation to scroll.
+2. **The descent.** As you scroll, the camera dives down through the cloud layers and the golden sky slowly softens into warm ivory light.
+3. **The machine (the app).** A calm, editorial interface: frosted ivory cards, deep rose-red buttons and elegant serif headings. This is where the idea becomes something you can publish.
+
+The pigeons are built in code with a real bone skeleton (body, head, tail, and shoulder → elbow → wrist on each wing). Their wings flap in a wave from shoulder to tip and fold slightly on the upstroke. Like real pigeons, they alternate flapping and gliding, bob with each wingbeat, tilt as they climb and dive, and fly at different depths, speeds and directions.
+
 ## Features
 
-- Clean dark theme, plus a light theme (your choice is remembered)
+- One carefully designed warm ivory theme. I removed the dark/light toggle on purpose, so the whole journey (golden sky → ivory app) feels like one consistent world.
 - Works on phones (stacked layout) and desktops (inputs left, results right)
 - `Ctrl + Enter` (or `⌘ + Enter` on Mac) to generate
 - Skeleton loading cards, friendly error messages and a **Try again** button
@@ -40,14 +48,25 @@ A studio that releases songs and films uploads often, and every upload needs a t
 | Frontend | Plain HTML, CSS and JavaScript (no frameworks, no build step) |
 | Backend | One Vercel serverless function: `api/generate.js` (Node.js) |
 | AI | Google Gemini API (`gemini-3.1-flash-lite`, free tier: fast and stable) |
+| 3D sky and pigeons | [three.js](https://threejs.org) r187: clouds painted with a noise shader, pigeons as skinned meshes with bones |
+| Scroll animation | [GSAP](https://gsap.com) 3.15 with ScrollTrigger |
+
+Both libraries load from a CDN, so there is still no build step.
 
 ```
-index.html        the page
-style.css         the design
-script.js         what happens when you click things
+index.html        the page: sky opening, descent, and the app
+style.css         the design (warm ivory theme)
+script.js         the app: generating, copying, Recent
+sky.js            the 3D sky, clouds and rigged pigeons (three.js)
+scroll.js         the scroll journey from sky to app (GSAP ScrollTrigger)
 api/generate.js   the serverless function that talks to Gemini
 .env.example      a template for your secret key
 ```
+
+**Performance and accessibility:**
+- The 3D scene goes to sleep once you're in the app and when the tab is hidden, and uses fewer pigeons on phones.
+- With "reduce motion" turned on in your device settings, nothing moves: the sky stays still and the colours simply change as you scroll.
+- Without 3D support, a CSS sky gradient shows instead, and the app works exactly the same.
 
 ## 1. Get a free Gemini API key
 
@@ -123,6 +142,13 @@ The function also:
 - **YouTube Shorts mode**: shorter titles and Shorts-specific tags
 - **A/B title scoring**: rate each title for clarity, curiosity and search keywords
 - **Tags field**: comma-separated YouTube tags (separate from hashtags)
+
+## Credits
+
+- **Pigeons and clouds:** original, built in code for this project (no downloaded models or images).
+- **[three.js](https://threejs.org)**, MIT License.
+- **[GSAP](https://gsap.com)** and ScrollTrigger, GSAP's free [Standard License](https://gsap.com/standard-license).
+- **Fonts:** [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) and [Inter](https://fonts.google.com/specimen/Inter) from Google Fonts (SIL Open Font License).
 
 ---
 
