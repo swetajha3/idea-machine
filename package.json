@@ -1,0 +1,7 @@
+{
+  "name": "idea-machine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turns a song or short-film idea into YouTube titles, a description and hashtags using Google Gemini.",
+  "type": "module"
+}

@@ -1,0 +1,14 @@
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+
+# Vercel CLI settings for this computer
+.vercel
+
+# Node / OS clutter
+node_modules
+.DS_Store
+Thumbs.db
+
+.vercel

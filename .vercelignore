@@ -1,0 +1,4 @@
+# Never upload local secrets to Vercel (keys go in Vercel's Environment Variables instead)
+.env
+.env.*
+!.env.example
