@@ -2,6 +2,8 @@
 
 **Type in a song or short-film idea, and get YouTube-ready titles, a description and hashtags in seconds.**
 
+🔗 **Live demo:** _link coming soon_ · 💻 **Code:** [github.com/swetajha3/idea-machine](https://github.com/swetajha3/idea-machine)
+
 Pick the type (Song or Short film) and a tone (Emotional, Dreamy, Dark, Hype or Funny). You can add an artist or studio name if you like. Idea Machine then writes:
 
 - **5 YouTube titles.** Each shows its character count, with a warning above 70 characters, because YouTube cuts off longer titles.
