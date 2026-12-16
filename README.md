@@ -16,13 +16,6 @@ Every part has its own copy button and its own **Regenerate** button. **Copy eve
 
 A studio that releases songs and films uploads often, and every upload needs a title, description and hashtags. Writing those from scratch takes time and is easy to rush. **Idea Machine saves the studio time on every upload**: you get a strong first draft in seconds, pick the best title, make small edits and publish.
 
-## Screenshots
-
-> _Add screenshots here (desktop and phone)._
->
-> `![Idea Machine on desktop](docs/screenshot-desktop.png)`
-> `![Idea Machine on a phone](docs/screenshot-mobile.png)`
-
 ## The experience: two worlds
 
 1. **The sky (opening).** A full-screen 3D sky with golden sunlight, layered cinematic clouds and flying pigeons. "IDEA MACHINE" sits in the centre. There are no menus or buttons, just a quiet invitation to scroll.
